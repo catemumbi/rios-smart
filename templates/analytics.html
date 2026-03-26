@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📊 Analytics Dashboard</h1>
+
+<a href="/">⬅ Back to Dashboard</a>
+
+<h2>📦 Stock Levels</h2>
+<canvas id="stockChart"></canvas>
+
+<script>
+const ctx = document.getElementById('stockChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ names | tojson }},
+        datasets: [{
+            label: 'Stock Quantity',
+            data: {{ stock | tojson }},
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

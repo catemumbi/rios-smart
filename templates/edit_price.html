@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Market Price</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { padding: 8px; width: 150px; margin-right: 10px; }
+        button { padding: 8px 12px; }
+        a { text-decoration: none; color: #007BFF; }
+    </style>
+</head>
+<body>
+
+    <h1>✏️ Edit Market Price</h1>
+
+    <form method="POST">
+        <label>Product:</label>
+        <input type="text" value="{{ price.product_name }}" disabled>
+        <br><br>
+        <label>Price:</label>
+        <input type="number" name="market_price" value="{{ price.market_price }}" required>
+        <br><br>
+        <button type="submit">Update Price</button>
+        <a href="{{ url_for('dashboard') }}">Cancel</a>
+    </form>
+
+</body>
+</html>

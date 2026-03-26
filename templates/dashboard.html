@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RIOSmart Dashboard</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007BFF;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        /* Risk Colors */
+        .risk-high {
+            color: red;
+            font-weight: bold;
+        }
+
+        .risk-medium {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Recommendation Styles */
+        .rec-buy {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rec-less {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .rec-hold {
+            color: gray;
+            font-weight: bold;
+        }
+
+        .rec-stop {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Alerts */
+        .alert {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        /* Discount */
+        .discount {
+            color: purple;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Add Product -->
+    <a href="{{ url_for('add_product') }}">➕ Add Product</a>
+
+    <h1>📦 Inventory Dashboard</h1>
+
+    <!-- Market Price Button -->
+    <a href="{{ url_for('market_price') }}">
+        <button>Enter Market Price</button>
+    </a>
+    <a href="/analytics">
+    <button>📊 View Analytics</button>
+</a>
+
+    <!-- ================= INVENTORY TABLE ================= -->
+    <h2>Inventory</h2>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Stock</th>
+            <th>Expiry Date</th>
+            <th>Spoilage Risk</th>
+            <th>Recommendation</th>
+            <th>Alerts</th>
+            <th>Discount</th>
+            <th>Action</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.stock_quantity }}</td>
+            <td>{{ product.expiry_date if product.expiry_date else 'N/A' }}</td>
+
+            <!-- Risk -->
+            <td>
+                {% if product.risk == 'HIGH' %}
+                    <span class="risk-high">HIGH</span>
+                {% elif product.risk == 'MEDIUM' %}
+                    <span class="risk-medium">MEDIUM</span>
+                {% else %}
+                    <span class="risk-low">LOW</span>
+                {% endif %}
+            </td>
+
+            <!-- Recommendation -->
+            <td>
+                {% if "BUY MORE" in product.recommendation %}
+                    <span class="rec-buy">{{ product.recommendation }}</span>
+                {% elif "BUY LESS" in product.recommendation %}
+                    <span class="rec-less">{{ product.recommendation }}</span>
+                {% elif "DO NOT BUY" in product.recommendation %}
+                    <span class="rec-stop">{{ product.recommendation }}</span>
+                {% else %}
+                    <span class="rec-hold">{{ product.recommendation }}</span>
+                {% endif %}
+            </td>
+
+            <!-- Alerts -->
+            <td>
+                {% if product.alerts %}
+                    {% for alert in product.alerts %}
+                        <div class="alert">⚠️ {{ alert }}</div>
+                    {% endfor %}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <!-- Discount -->
+            <td>
+                {% if product.discount %}
+                    <span class="discount">{{ product.discount }}</span>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <!-- Action -->
+            <td>
+                <a href="{{ url_for('update_stock', product_id=product.id) }}">
+                    Update Stock
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- ================= MARKET PRICES TABLE ================= -->
+    <h2>Market Prices</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for p in market_prices %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.product_name }}</td>
+            <td>{{ p.market_price }}</td>
+            <td>{{ p.date_recorded }}</td>
+            <td>
+                <a href="{{ url_for('edit_price', id=p.id) }}">Edit</a> |
+                <a href="{{ url_for('delete_price', id=p.id) }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Stock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>🔄 Update Stock - {{ product.name }}</h2>
+
+<form method="POST">
+    <label>Stock Quantity:</label><br>
+    <input type="number" name="stock_quantity" value="{{ product.stock_quantity if product.stock_quantity else 0 }}"><br><br>
+
+    <label>Expiry Date:</label><br>
+    <input type="date" name="expiry_date" value="{{ product.expiry_date if product.expiry_date else '' }}"><br><br>
+
+    <button type="submit">Update Stock</button>
+</form>
+
+<a href="/">⬅ Back to Dashboard</a>
+
+</body>
+</html>
